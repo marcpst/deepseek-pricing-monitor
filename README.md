@@ -107,10 +107,19 @@ missing year.
 
 ## Installation
 
+### Marketplace
+
+The Marketplace extension ID is `marcpst.deepseek-pricing-monitor`. The
+extension is not published on the Visual Studio Marketplace yet. After
+publication, install it with:
+
+```bash
+code --install-extension marcpst.deepseek-pricing-monitor
+```
+
 ### From a VSIX package
 
-The extension is not published on the Visual Studio Marketplace yet. Build or
-obtain `deepseek-pricing-monitor-1.0.0.vsix`, then run:
+Build or obtain `deepseek-pricing-monitor-1.0.0.vsix`, then run:
 
 ```bash
 code --install-extension deepseek-pricing-monitor-1.0.0.vsix
@@ -148,6 +157,58 @@ The tooltip shows local time with the IANA zone and UTC offset, UTC time, the
 next transition in both zones, the remaining time, the PEAK schedule in UTC and
 in local clock time, the price multiplier and a disclaimer that the status is
 computed locally.
+
+## Interface Preview
+
+The screenshots below were captured from the installed extension in an isolated
+VS Code 1.150.0 profile. They show the status bar, Quick Pick, time zone setting
+and local-day schedule views. The test session ran during OFF-PEAK; the PEAK
+schedule screenshot documents the schedule, not an active PEAK state.
+
+### OFF-PEAK status
+
+![Status bar showing DEEPSEEK OFF-PEAK and the countdown to the next PEAK period](media/screenshots/off-peak-status.jpg)
+
+The status bar shows the current period and a one-second countdown. The
+tooltip adds the configured IANA time zone, UTC time, next transition in both
+zones and the price multiplier.
+
+### Quick Pick
+
+![DeepSeek Pricing Monitor Quick Pick menu with four actions](media/screenshots/quick-pick.jpg)
+
+Clicking the status bar item opens the Quick Pick menu: current pricing details,
+today's schedule, extension settings and the official DeepSeek pricing page.
+
+### Time zone settings
+
+![VS Code Settings filtered to deepseekPricing.timeZone with Asia/Tokyo entered](media/screenshots/timezone-settings.jpg)
+
+`deepseekPricing.timeZone` changes the local display only. The PEAK schedule
+remains defined in UTC; an invalid IANA value falls back to the system zone with
+a tooltip warning.
+
+### Local-day schedule: weekend
+
+![Schedule notification for a Sunday in Europe/Warsaw with no PEAK windows](media/screenshots/weekly-schedule.jpg)
+
+The schedule view lists PEAK windows that overlap the selected local day. This
+weekend example has no PEAK windows.
+
+### Local-day schedule: PEAK windows in Asia/Tokyo
+
+![Schedule notification for Monday in Asia/Tokyo showing PEAK windows in UTC and local time](media/screenshots/peak-schedule.jpg)
+
+This Monday example converts the UTC PEAK windows to local time. It is a
+schedule view; the status bar in the screenshot is OFF-PEAK, not a live PEAK
+state.
+
+### Extension view
+
+![VS Code Extensions view showing DeepSeek Pricing Monitor by marcpst and its icon](media/screenshots/extensions-view.jpg)
+
+The installed extension appears with the `marcpst` publisher ID and the new
+128×128 icon.
 
 ## Configuration
 

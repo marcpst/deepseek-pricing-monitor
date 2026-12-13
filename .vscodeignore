@@ -4,6 +4,8 @@
 src/**
 test/**
 scripts/**
+design/**
+media/screenshots/**
 tsconfig.json
 tsconfig.test.json
 out-test/**
