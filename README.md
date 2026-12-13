@@ -109,9 +109,8 @@ missing year.
 
 ### Marketplace
 
-The Marketplace extension ID is `marcpst.deepseek-pricing-monitor`. The
-extension is not published on the Visual Studio Marketplace yet. After
-publication, install it with:
+The Marketplace extension ID is `marcpst.deepseek-pricing-monitor`. Install it
+from the Marketplace with:
 
 ```bash
 code --install-extension marcpst.deepseek-pricing-monitor
