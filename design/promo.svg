@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" shape-rendering="geometricPrecision">
+  <rect width="1280" height="640" fill="#0B1220"/>
+
+  <!-- technical geometry -->
+  <g fill="none" stroke="#162235" stroke-width="1">
+    <circle cx="950" cy="300" r="250"/>
+    <circle cx="950" cy="300" r="205"/>
+    <line x1="680" y1="300" x2="1220" y2="300"/>
+    <line x1="950" y1="30" x2="950" y2="570"/>
+  </g>
+
+  <!-- left: identity and copy -->
+  <text x="80" y="104" fill="#67E8F9" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" letter-spacing="4">VISUAL STUDIO CODE EXTENSION</text>
+  <rect x="80" y="122" width="82" height="2" fill="#22D3EE"/>
+
+  <text x="78" y="206" fill="#F8FAFC" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="58" font-weight="600" letter-spacing="-1.6">DeepSeek Pricing</text>
+  <text x="78" y="270" fill="#F8FAFC" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="58" font-weight="600" letter-spacing="-1.6">Monitor</text>
+
+  <text x="80" y="326" fill="#CBD5E1" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="24" font-weight="400">PEAK / OFF-PEAK pricing, at a glance.</text>
+  <text x="80" y="360" fill="#94A3B8" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" font-weight="400">A live, DST-aware countdown to the next tariff transition.</text>
+
+  <!-- feature tags -->
+  <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="500">
+    <rect x="80" y="414" width="152" height="34" rx="17" fill="#111C2E" stroke="#334155"/>
+    <text x="156" y="436" text-anchor="middle" fill="#BAE6FD">UTC schedule</text>
+    <rect x="244" y="414" width="166" height="34" rx="17" fill="#111C2E" stroke="#334155"/>
+    <text x="327" y="436" text-anchor="middle" fill="#BAE6FD">IANA time zones</text>
+    <rect x="422" y="414" width="124" height="34" rx="17" fill="#111C2E" stroke="#334155"/>
+    <text x="484" y="436" text-anchor="middle" fill="#BAE6FD">DST-aware</text>
+  </g>
+
+  <!-- footer -->
+  <line x1="80" y1="520" x2="600" y2="520" stroke="#1E2A3A" stroke-width="1"/>
+  <text x="80" y="552" fill="#64748B" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="500" letter-spacing="0.5">Unofficial community project</text>
+  <text x="80" y="576" fill="#94A3B8" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="500">marcpst.deepseek-pricing-monitor</text>
+
+  <!-- right: precision time dial -->
+  <circle cx="950" cy="300" r="170" fill="#0F1B2D"/>
+  <circle cx="950" cy="300" r="170" fill="none" stroke="#1E2A3A" stroke-width="34"/>
+  <g fill="none" stroke-width="34">
+    <path d="M 950.000 130.000 A 170 170 0 0 1 1116.400 264.300" stroke="#67E8F9"/>
+    <path d="M 1120.000 300.000 A 170 170 0 0 1 985.000 466.400" stroke="#334155"/>
+    <path d="M 950.000 470.000 A 170 170 0 0 1 783.600 335.700" stroke="#60A5FA"/>
+    <path d="M 780.000 300.000 A 170 170 0 0 1 915.000 133.600" stroke="#334155"/>
+  </g>
+  <circle cx="950" cy="300" r="112" fill="none" stroke="#1E2A3A" stroke-width="2"/>
+  <line x1="950" y1="300" x2="1007" y2="215" stroke="#F8FAFC" stroke-width="18" stroke-linecap="round"/>
+  <circle cx="950" cy="300" r="28" fill="#22D3EE"/>
+  <circle cx="950" cy="300" r="10" fill="#0B1220"/>
+
+  <text x="1136" y="170" fill="#67E8F9" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" letter-spacing="1.5">PEAK ×2</text>
+  <text x="720" y="490" fill="#60A5FA" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" letter-spacing="1.5">OFF-PEAK ×0.5</text>
+
+  <!-- countdown, typographic not a UI screenshot -->
+  <text x="790" y="548" fill="#67E8F9" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="2">NEXT TRANSITION</text>
+  <text x="790" y="584" fill="#F8FAFC" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="30" font-weight="600">OFF-PEAK → PEAK</text>
+  <text x="1114" y="584" fill="#67E8F9" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="30" font-weight="600">02:35:18</text>
+</svg>
