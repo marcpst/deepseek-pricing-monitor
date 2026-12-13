@@ -1,0 +1,15 @@
+.gitignore
+.github/**
+.vscode/**
+src/**
+test/**
+scripts/**
+tsconfig.json
+tsconfig.test.json
+out-test/**
+node_modules/**
+*.vsix
+**/*.map
+**/*.ts
+CONTRIBUTING.md
+PUBLISHING.md

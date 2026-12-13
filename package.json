@@ -1,0 +1,116 @@
+{
+  "name": "deepseek-pricing-monitor",
+  "displayName": "DeepSeek Pricing Monitor",
+  "description": "Shows the current DeepSeek API pricing period (PEAK or OFF-PEAK) in the VS Code status bar with a live countdown to the next transition.",
+  "version": "1.0.0",
+  "publisher": "marcinpasiut",
+  "author": {
+    "name": "Marcin Pasiut"
+  },
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.150.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "deepseek",
+    "pricing",
+    "peak",
+    "off-peak",
+    "status bar",
+    "timezone"
+  ],
+  "icon": "media/icon.png",
+  "extensionKind": [
+    "ui"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/marcpst/deepseek-pricing-monitor.git"
+  },
+  "homepage": "https://github.com/marcpst/deepseek-pricing-monitor#readme",
+  "bugs": {
+    "url": "https://github.com/marcpst/deepseek-pricing-monitor/issues"
+  },
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    }
+  },
+  "contributes": {
+    "configuration": {
+      "title": "DeepSeek Pricing Monitor",
+      "properties": {
+        "deepseekPricing.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the DeepSeek pricing period in the status bar."
+        },
+        "deepseekPricing.position": {
+          "type": "string",
+          "enum": [
+            "left",
+            "right"
+          ],
+          "enumDescriptions": [
+            "Left side of the status bar",
+            "Right side of the status bar"
+          ],
+          "default": "right",
+          "description": "Status bar item alignment."
+        },
+        "deepseekPricing.showIcon": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the clock icon before the pricing period label."
+        },
+        "deepseekPricing.showMultiplier": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the price multiplier next to the PEAK label (2x)."
+        },
+        "deepseekPricing.updateInterval": {
+          "type": "number",
+          "default": 1000,
+          "minimum": 250,
+          "maximum": 60000,
+          "description": "Status bar refresh interval in milliseconds (250-60000)."
+        },
+        "deepseekPricing.timeZone": {
+          "type": "string",
+          "default": "system",
+          "description": "IANA time zone used for local-time display (for example \"Europe/Warsaw\" or \"America/New_York\"). Use \"system\" to follow the operating system time zone. Display only; UTC schedule transitions are unaffected."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p tsconfig.json",
+    "watch": "tsc -p tsconfig.json --watch",
+    "pretest": "tsc -p tsconfig.test.json",
+    "test": "node --test \"out-test/test/*.test.js\"",
+    "check:secrets": "node scripts/check-secrets.mjs",
+    "check:privacy": "node scripts/check-privacy.mjs",
+    "check:licenses": "node scripts/check-licenses.mjs",
+    "check:package": "node scripts/check-package.mjs",
+    "check:docs": "node scripts/check-docs.mjs",
+    "verify": "npm run check:secrets && npm run check:privacy && npm run check:licenses && npm run check:package && npm run check:docs && npm run check:workflows",
+    "verify:vsix": "node scripts/verify-vsix.mjs",
+    "vscode:prepublish": "npm run compile",
+    "package": "vsce package --no-dependencies",
+    "check:tag": "node scripts/check-release-tag.mjs",
+    "check:workflows": "node scripts/check-workflows.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/vscode": "1.150.0",
+    "@vscode/vsce": "^4.1.1",
+    "typescript": "^7.0.2"
+  }
+}
