@@ -62,7 +62,7 @@ if (existsSync('CONTRIBUTING.md')) {
 
 if (existsSync('PUBLISHING.md')) {
   const publishing = readFileSync('PUBLISHING.md', 'utf8');
-  for (const term of ['Marketplace', 'PAT', 'marcinpasiut']) {
+  for (const term of ['Marketplace', 'Trusted Publishing', 'marcpst']) {
     if (!publishing.includes(term)) {
       errors.push(`PUBLISHING.md: missing "${term}" instructions`);
     }

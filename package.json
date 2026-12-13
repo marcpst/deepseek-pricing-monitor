@@ -3,7 +3,7 @@
   "displayName": "DeepSeek Pricing Monitor",
   "description": "Shows the current DeepSeek API pricing period (PEAK or OFF-PEAK) in the VS Code status bar with a live countdown to the next transition.",
   "version": "1.0.0",
-  "publisher": "marcinpasiut",
+  "publisher": "marcpst",
   "author": {
     "name": "Marcin Pasiut"
   },

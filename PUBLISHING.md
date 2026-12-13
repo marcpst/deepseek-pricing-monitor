@@ -13,35 +13,52 @@ The GitHub Actions workflows in this repository:
   creates a GitHub Release with the VSIX attached.
 
 Neither workflow publishes to the Visual Studio Marketplace. Marketplace
-publishing is always manual.
+publishing remains an owner-approved step and is not performed by the existing
+workflows.
+
+## Authentication (current)
+
+Global Azure DevOps Personal Access Tokens (PATs) were retired for Marketplace
+publishing on 2026-12-01. Do not create or use a PAT for this project.
+
+Use one of the currently supported owner-controlled paths:
+
+1. **Manual upload (recommended for the first release).** Sign in to
+   <https://marketplace.visualstudio.com/manage> as the owner, open the
+   `marcpst` publisher and upload the verified VSIX. No local login or token is
+   required.
+2. **GitHub Actions Trusted Publishing.** Configure a Marketplace Trusted
+   Publishing policy for repository `marcpst/deepseek-pricing-monitor` and the
+   exact workflow filename, then run a one-off workflow with
+   `permissions: id-token: write` and `npx @vscode/vsce publish --oidc`.
+   This repository intentionally does not contain such a workflow; see
+   [CONTRIBUTING.md](CONTRIBUTING.md).
+3. **Azure Pipelines with Microsoft Entra ID.** Use an Azure service
+   connection and `npx @vscode/vsce publish --azure-credential`. This path is
+   not configured for this repository.
+
+`vsce` still exposes `--pat` for legacy tooling, but it is not an approved
+authentication path for this project. Never place a token in the repository,
+workflow files, command history, logs, README or issues.
 
 ## One-time setup
 
-1. Create a publisher at <https://marketplace.visualstudio.com/manage>.
-2. Verify the Publisher ID used by this extension: `marcinpasiut`.
+1. Verify that the publisher exists and is active at
+   <https://marketplace.visualstudio.com/manage>.
+2. Verify the Publisher ID used by this extension: `marcpst`.
    Do not change the Publisher ID or the extension name without a deliberate
    versioning and migration decision.
-3. Create a Personal Access Token (PAT) for publishing:
-   - scope: Marketplace **Manage** (least privilege),
-   - short expiration,
-   - stored in a password manager only — never in this repository, workflows,
-     CI secrets, README or configuration files.
-4. Authenticate the packaging tool locally:
-
-```bash
-npx vsce login marcinpasiut
-```
-
-Never commit the PAT, paste it into an issue, or write it into the repository,
-workflows, README or configuration files.
+3. Choose one of the supported authentication paths from the section above.
+   If Marketplace asks the owner to sign in, stop and let the owner complete
+   that step interactively.
 
 ## Pre-publish checklist
 
 1. `npm ci`
 2. `npm test`
 3. `npm run verify`
-4. `npm run package`
-5. `npm run verify:vsix`
+4. `npx @vscode/vsce package --no-dependencies --out deepseek-pricing-monitor-1.0.0-marcpst-<timestamp>.vsix`
+5. `npm run verify:vsix -- deepseek-pricing-monitor-1.0.0-marcpst-<timestamp>.vsix`
 6. Update `CHANGELOG.md` and bump `version` in `package.json` using Semantic
    Versioning.
 7. Confirm the license, README and metadata are current.
@@ -53,25 +70,27 @@ workflows, README or configuration files.
 npm ci
 npm test
 npm run verify
-npm run package
-npx vsce publish --packagePath ./deepseek-pricing-monitor-1.0.0.vsix
+npx @vscode/vsce package --no-dependencies --out deepseek-pricing-monitor-1.0.0-marcpst-<timestamp>.vsix
+npm run verify:vsix -- deepseek-pricing-monitor-1.0.0-marcpst-<timestamp>.vsix
 ```
 
-Alternatively, `npx vsce publish` after `vsce login`.
+Then upload that VSIX on the Marketplace publisher management page, or use the
+owner-approved Trusted Publishing workflow described above.
 
 ## Publishing an update
 
 1. Bump `version` in `package.json` using Semantic Versioning and update
    `CHANGELOG.md`.
 2. Run the pre-publish checklist.
-3. Build the new package and publish the VSIX explicitly:
+3. Build the new package with a unique output name:
 
 ```bash
-npm run package
-npx vsce publish --packagePath ./deepseek-pricing-monitor-<version>.vsix
+npx @vscode/vsce package --no-dependencies --out deepseek-pricing-monitor-<version>-marcpst-<timestamp>.vsix
+npm run verify:vsix -- deepseek-pricing-monitor-<version>-marcpst-<timestamp>.vsix
 ```
 
-4. Create and push a matching Git tag (`v<version>`) so the release workflow
+4. Publish through the owner-controlled Marketplace path. Do not use a PAT.
+5. Create and push a matching Git tag (`v<version>`) so the release workflow
    attaches the VSIX to a GitHub Release.
 
 ## GitHub Release

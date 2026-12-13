@@ -14,7 +14,7 @@ function check(condition, message) {
 }
 
 check(pkg.name === 'deepseek-pricing-monitor', 'name must remain deepseek-pricing-monitor');
-check(pkg.publisher === 'marcinpasiut', 'publisher must remain marcinpasiut');
+check(pkg.publisher === 'marcpst', 'publisher must remain marcpst');
 check(pkg.displayName === 'DeepSeek Pricing Monitor', 'displayName must remain DeepSeek Pricing Monitor');
 check(/^\d+\.\d+\.\d+$/.test(pkg.version), 'version must be Semantic Versioning (x.y.z)');
 check(pkg.license === 'MIT', 'license must be MIT');

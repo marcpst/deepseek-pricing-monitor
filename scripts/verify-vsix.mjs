@@ -61,7 +61,7 @@ const packaged = JSON.parse(
 );
 for (const [key, expected] of Object.entries({
   name: 'deepseek-pricing-monitor',
-  publisher: 'marcinpasiut',
+  publisher: 'marcpst',
   license: 'MIT',
 })) {
   if (packaged[key] !== expected) {
